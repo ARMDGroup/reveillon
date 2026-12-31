@@ -106,7 +106,7 @@ h1 {
 }
 .base { font-family: var(--typed); font-size: 16px; margin: 0 0 8px; }
 .notice { margin: 0 0 10px; max-width: 46ch; }
-.notice span { display: block; text-wrap: balance; }
+.notice span, .verdict span, .draw-result span { display: block; text-wrap: balance; }
 .notice i { display: inline-block; font-style: normal; }
 .compo { margin: 0; padding: 8px 10px; background: var(--field); font-family: var(--typed); font-size: 14.5px; list-style: none; }
 .compo li::before { content: "> "; color: var(--line); }
@@ -195,7 +195,7 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
       <div class="formno"><span class="label">Formulaire</span><b>N° 2027*NA</b></div>
     </div>
     <h1>Déclaration de consommation du réveillon</h1>
-    <p class="sub">À remplir par l'invité, un verre à la main. Cochez autant de rubriques que nécessaire. L'administration ne juge pas.</p>
+    <p class="sub">À remplir par l'invité, un verre à la main.<br>Cochez autant de rubriques que nécessaire.<br>L'administration ne juge pas.</p>
   </header>
 
   <section class="deadline" id="deadline" aria-live="polite">
@@ -220,7 +220,7 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
   </section>
 
   <footer class="foot">
-    <p><span class="label">Notice</span> Les compositions sont indicatives, le guichet ajuste selon l'humeur. Toute réclamation sera examinée en 2027.</p>
+    <p><span class="label">Notice</span> Les compositions sont indicatives, le guichet ajuste selon l'humeur.<br>Toute réclamation sera examinée en 2027.</p>
   </footer>
 </main>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -252,6 +252,9 @@ const $ = id => document.getElementById(id);
 let counts = {};
 try { counts = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { counts = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(counts)); } catch (e) {} };
+const lines = (el, text) => el.replaceChildren(...(text.match(/[^.!?]+[.!?]+/g) || [text]).map(t => {
+  const sp = document.createElement("span"); sp.textContent = t.trim(); return sp;
+}));
 const n = id => Math.max(0, counts[id] | 0);
 
 /* Rubriques */
@@ -292,7 +295,7 @@ function render() {
   }
   const total = alcohol + soft;
   $("total-n").textContent = total + (total > 1 ? " verres" : " verre") + (soft ? ", dont " + soft + (soft > 1 ? " exonérés" : " exonéré") : "");
-  $("verdict").textContent = verdict(alcohol, soft);
+  lines($("verdict"), verdict(alcohol, soft));
 }
 $("rubriques").addEventListener("click", e => {
   const b = e.target.closest("button[data-id]");
@@ -307,7 +310,7 @@ $("rubriques").addEventListener("click", e => {
 $("btn-reset").addEventListener("click", () => {
   counts = {}; save(); render();
   document.querySelectorAll(".rub.picked").forEach(r => r.classList.remove("picked"));
-  $("draw-result").textContent = "Déclaration effacée. On repart de zéro.";
+  lines($("draw-result"), "Déclaration effacée. On repart de zéro.");
 });
 
 /* Tirage au sort */
@@ -321,7 +324,7 @@ $("btn-draw").addEventListener("click", () => {
   const row = $("rub-" + d.id);
   void row.offsetWidth;
   row.classList.add("picked");
-  $("draw-result").textContent = "Décision du guichet : " + d.name + " (" + d.base.toLowerCase() + "). Aucun recours possible.";
+  lines($("draw-result"), "Décision du guichet : " + d.name + " (" + d.base.toLowerCase() + "). Aucun recours possible.");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   row.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
 });
