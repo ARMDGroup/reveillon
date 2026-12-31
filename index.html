@@ -329,12 +329,22 @@ $("rubriques").innerHTML = DRINKS.map(d => `
     <span class="stamp">Attribué d'office</span>
   </article>`).join("");
 
+const VERDICTS = [
+  "Première déclaration enregistrée. L'administration vous remercie de votre confiance.",
+  "Situation régulière. C'est presque décevant.",
+  "Dossier épais. Attention au redressement demain matin.",
+  "Vous changez de tranche. Le barème est progressif, vous aussi.",
+  "Contribuable d'élite. Le guichet vous appelle désormais par votre prénom.",
+  "Vous êtes candidat au contrôle fiscal. Vos chances d'être élu sont excellentes.",
+  "Dossier transmis au service des grands comptes. Vous êtes une niche fiscale à vous seul.",
+  "L'administration ne suit plus. L'agent du guichet n'a que deux mains.",
+  "Record départemental en vue. Une médaille du travail est à l'étude.",
+  "Plafond pulvérisé. L'administration s'incline et vous cède le guichet."
+];
 function verdict(alcohol, soft) {
   if (alcohol === 0 && soft === 0) return "Aucune déclaration à ce jour. Votre sobriété a été signalée aux autorités compétentes.";
   if (alcohol === 0) return "Dossier exemplaire, donc suspect. Vous êtes désigné conducteur d'office.";
-  if (alcohol <= 2) return "Situation régulière. C'est presque décevant.";
-  if (alcohol <= 4) return "Dossier épais. Un verre d'eau entre deux rubriques éviterait un redressement demain matin.";
-  return "Contrôle ouvert. Déposez vos clés de voiture au guichet. Vos résolutions suivront.";
+  return VERDICTS[Math.min(alcohol, VERDICTS.length) - 1];
 }
 function render() {
   let alcohol = 0, soft = 0;
