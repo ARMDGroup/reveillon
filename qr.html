@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Affichette du bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Affichette du bar : même formulaire que la carte, une seule case à remplir, le QR code. */
+  --desk: #d9deea; --paper: #fcfcf9; --ink: #16245a; --line: #2b47ad; --field: #fde7ed; --stamp: #c5122f; --muted: #5a648a;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --typed: "Courier Prime", "Courier New", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--desk); color: var(--ink); font-family: var(--body); display: grid; place-items: center; padding: 16px; }
+.sheet { position: relative; width: 100%; max-width: 520px; background: var(--paper); border: 2px solid var(--line); box-shadow: 0 10px 30px rgba(22, 36, 90, .18); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px; border-bottom: 2px solid var(--line); }
+.office { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.25; }
+.label { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--line); }
+.formno { border: 1.5px solid var(--line); padding: 4px 8px; text-align: center; white-space: nowrap; }
+.formno b { display: block; font-family: var(--typed); font-size: 17px; }
+.main { padding: 20px 18px 22px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 9vw, 52px); line-height: 1; text-transform: uppercase; margin: 0; padding-bottom: 10px; text-wrap: balance; background: linear-gradient(var(--stamp), var(--stamp)) center bottom / 100% 3px no-repeat; }
+.qr { width: min(100%, 340px); background: #fff; border: 1.5px solid var(--line); padding: 18px; }
+.qr svg { display: block; width: 100%; height: auto; }
+.steps { margin: 0; padding: 12px 14px; background: var(--field); font-family: var(--typed); font-size: 17px; line-height: 1.5; list-style: none; text-align: left; justify-self: stretch; }
+.url { margin: 0; font-family: var(--typed); font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+@media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div class="office">Direction générale<br>des Festivités</div>
+    <div class="formno"><span class="label">Formulaire</span><b>N° 2027*NA</b></div>
+  </header>
+  <div class="main">
+    <h1>Déclarez avant de commander</h1>
+    <div class="qr" role="img" aria-label="QR code vers la carte des cocktails"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#16245a" d="M0 0.5h7m2 0h1m1 0h5m3 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h5m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m8 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h1m1 0h2m1 0h1m2 0h1m-21 1h1m2 0h1m1 0h2m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-24 1h2m6 0h2m3 0h1m2 0h1m3 0h3m2 0h1m2 0h1m-29 1h2m1 0h2m1 0h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h4m-21 1h1m2 0h1m1 0h5m2 0h2m1 0h2m2 0h2m-28 1h3m3 0h1m1 0h2m4 0h4m1 0h4m2 0h1m1 0h2m-28 1h1m1 0h3m3 0h1m2 0h2m5 0h2m-21 1h1m2 0h1m1 0h2m2 0h6m2 0h2m1 0h1m1 0h1m1 0h5m-29 1h1m1 0h1m1 0h1m7 0h1m2 0h1m1 0h2m1 0h3m1 0h2m1 0h1m-28 1h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m5 0h1m-27 1h1m1 0h3m3 0h1m1 0h1m1 0h2m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m5 0h2m-25 1h2m2 0h2m2 0h1m1 0h2m1 0h4m2 0h1m3 0h2m-29 1h1m3 0h4m1 0h1m6 0h1m1 0h7m1 0h1m-19 1h4m2 0h1m1 0h1m2 0h2m3 0h1m1 0h3m-29 1h7m4 0h2m4 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h5m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m3 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m2 0h4m2 0h1m6 0h1m-28 1h7m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m2 0h2m1 0h1"/></svg></div>
+    <ol class="steps">
+      <li>1. Scannez ce code.</li>
+      <li>2. Choisissez votre cocktail.</li>
+      <li>3. Montrez votre écran au bar.</li>
+    </ol>
+    <p class="url">armdgroup.github.io/reveillon</p>
+  </div>
+</main>
+</body>
+</html>
