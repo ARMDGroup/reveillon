@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Carte des cocktails du réveillon</title>
-<meta name="claude:search" content="Carte des cocktails d'un réveillon du Nouvel An, présentée comme un faux formulaire administratif. Quatre cocktails aux noms de blagues fiscales, bancaires et électorales, avec leur composition. Les invités comptent leurs verres, tirent un cocktail au sort et suivent le compte à rebours jusqu'à minuit. Menu de bar, soirée, parodie de formulaire.">
+<meta name="claude:search" content="Carte des cocktails d'un réveillon du Nouvel An, présentée comme un faux formulaire administratif. Quatre cocktails aux noms de blagues fiscales, bancaires et électorales, avec leur composition. Les invités comptent leurs verres, éditent un avis de consommation à capturer en souvenir, tirent un cocktail au sort et suivent le compte à rebours jusqu'à minuit. Menu de bar, soirée, parodie de formulaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -106,7 +106,7 @@ h1 {
 }
 .base { font-family: var(--typed); font-size: 16px; margin: 0 0 8px; }
 .notice { margin: 0 0 10px; max-width: 46ch; }
-.notice span, .verdict span, .draw-result span { display: block; text-wrap: balance; }
+.notice span, .verdict span, .draw-result span, #avis-verdict span { display: block; text-wrap: balance; }
 .notice i { display: inline-block; font-style: normal; }
 .compo { margin: 0; padding: 8px 10px; background: var(--field); font-family: var(--typed); font-size: 14.5px; list-style: none; }
 .compo li::before { content: "> "; color: var(--line); }
@@ -150,9 +150,31 @@ button:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; padding: 10px 14px; }
 .btn.primary { background: var(--line); color: var(--paper); }
-.draw-result { margin: 0; font-family: var(--typed); min-height: 1.45em; }
-.foot { padding: 14px 18px 18px; color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+.draw-result { margin: 0; font-family: var(--typed); }
+.draw-result:empty { display: none; }
+.foot { padding: 12px 18px 14px; color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
 .foot p { margin: 0; max-width: 62ch; }
+
+/* Avis de consommation : le souvenir à capturer */
+[hidden] { display: none !important; }
+.overlay { position: fixed; inset: 0; z-index: 5; overflow: auto; padding: 20px 16px; background: rgba(22, 36, 90, .6); display: grid; place-items: center; animation: fadein .25s ease-out; }
+@keyframes fadein { from { opacity: 0; } }
+.avis-wrap { width: 100%; max-width: 420px; display: grid; gap: 12px; }
+.avis { position: relative; background: var(--paper); border: 2px solid var(--line); padding: 16px 16px 18px; display: grid; gap: 10px; animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+.avis h2 { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; margin: 6px 0 0; }
+.avis-field { display: grid; gap: 2px; }
+#avis-nom { font-family: var(--typed); font-size: 18px; font-weight: 700; color: var(--ink); background: var(--field); border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: 6px 8px; width: 100%; }
+#avis-nom:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+#avis-rows { list-style: none; margin: 0; padding: 0; font-family: var(--typed); font-size: 16px; display: grid; gap: 4px; }
+#avis-rows li { display: flex; align-items: baseline; gap: 6px; }
+#avis-rows li::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted var(--line); }
+#avis-rows li b { order: 2; font-variant-numeric: tabular-nums; }
+.avis-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--line); padding-top: 8px; }
+.avis-total b { font-family: var(--typed); font-size: 20px; }
+.avis-date { margin: 0; font-family: var(--typed); font-size: 14px; color: var(--muted); padding-right: 160px; min-height: 3em; }
+.avis-stamp { position: absolute; right: 14px; bottom: 16px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--stamp); border: 3px double var(--stamp); padding: 3px 12px; transform: rotate(-7deg); animation: thump .35s .45s ease-out backwards; }
+.avis-hint { margin: 0; color: var(--paper); text-align: center; font-size: 15px; }
+.avis-wrap .btn { justify-self: center; }
 
 #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -195,7 +217,7 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
       <div class="formno"><span class="label">Formulaire</span><b>N° 2027*NA</b></div>
     </div>
     <h1>Déclaration de consommation du réveillon</h1>
-    <p class="sub">À remplir par l'invité, un verre à la main.<br>Cochez autant de rubriques que nécessaire.<br>L'administration ne juge pas.</p>
+    <p class="sub">À remplir par l'invité, un verre à la main. Cochez autant de rubriques que nécessaire. L'administration ne juge pas.</p>
   </header>
 
   <section class="deadline" id="deadline" aria-live="polite">
@@ -212,6 +234,7 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
     </div>
     <p class="verdict" id="verdict"></p>
     <div class="actions">
+      <button class="btn primary" id="btn-avis" type="button">Éditer mon avis de consommation</button>
       <button class="btn primary" id="btn-draw" type="button"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle class="dot" cx="9" cy="9" r="1.2"/><circle class="dot" cx="15" cy="15" r="1.2"/><circle class="dot" cx="15" cy="9" r="1.2"/><circle class="dot" cx="9" cy="15" r="1.2"/></svg>Laisser l'administration décider</button>
       <button class="btn" id="btn-reset" type="button">Effacer ma déclaration</button>
       <button class="btn" id="btn-confetti" type="button" hidden>Relancer les confettis</button>
@@ -223,6 +246,29 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
     <p><span class="label">Notice</span> Les compositions sont indicatives, le guichet ajuste selon l'humeur.<br>Toute réclamation sera examinée en 2027.</p>
   </footer>
 </main>
+<div class="overlay" id="avis" hidden role="dialog" aria-modal="true" aria-labelledby="avis-title">
+  <div class="avis-wrap">
+    <div class="avis">
+      <div class="head-top">
+        <div class="office">Direction générale<br>des Festivités</div>
+        <div class="formno"><span class="label">Avis</span><b id="avis-no"></b></div>
+      </div>
+      <h2 id="avis-title">Avis de consommation</h2>
+      <span class="label" id="avis-exercice"></span>
+      <div class="avis-field">
+        <label class="label" for="avis-nom">Déclarant</label>
+        <input id="avis-nom" type="text" placeholder="Votre nom" autocomplete="off" maxlength="40">
+      </div>
+      <ul id="avis-rows"></ul>
+      <div class="avis-total"><span class="label">Total déclaré</span><b id="avis-total"></b></div>
+      <p class="verdict" id="avis-verdict"></p>
+      <p class="avis-date" id="avis-date"></p>
+      <span class="avis-stamp" aria-hidden="true">Enregistré</span>
+    </div>
+    <p class="avis-hint">Faites une capture d'écran.<br>Envoyez-la à qui de droit.</p>
+    <button class="btn" id="avis-close" type="button">Fermer</button>
+  </div>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -252,6 +298,7 @@ const $ = id => document.getElementById(id);
 let counts = {};
 try { counts = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { counts = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(counts)); } catch (e) {} };
+const pad = x => String(x).padStart(2, "0");
 const lines = (el, text) => el.replaceChildren(...(text.match(/[^.!?]+[.!?]+/g) || [text]).map(t => {
   const sp = document.createElement("span"); sp.textContent = t.trim(); return sp;
 }));
@@ -313,6 +360,37 @@ $("btn-reset").addEventListener("click", () => {
   lines($("draw-result"), "Déclaration effacée. On repart de zéro.");
 });
 
+/* Avis de consommation */
+const NAME_KEY = "reveillon-declarant-v1";
+try { $("avis-nom").value = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
+$("avis-nom").addEventListener("input", e => { try { localStorage.setItem(NAME_KEY, e.target.value); } catch (err) {} });
+let avisNo = "";
+function openAvis() {
+  const now = new Date();
+  const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  if (!avisNo) avisNo = "N° " + String(year).slice(2) + "-" + String(1000 + Math.floor(Math.random() * 9000));
+  let alcohol = 0, soft = 0;
+  const rows = DRINKS.filter(d => n(d.id) > 0).map(d => {
+    if (d.alcohol) alcohol += n(d.id); else soft += n(d.id);
+    const li = document.createElement("li"), name = document.createElement("span"), b = document.createElement("b");
+    name.textContent = d.name; b.textContent = "x " + n(d.id); li.append(name, b); return li;
+  });
+  if (!rows.length) { const li = document.createElement("li"), sp = document.createElement("span"); sp.textContent = "Néant"; li.append(sp, document.createElement("b")); rows.push(li); }
+  $("avis-rows").replaceChildren(...rows);
+  const total = alcohol + soft;
+  $("avis-no").textContent = avisNo;
+  $("avis-exercice").textContent = "Exercice " + year + ", soirée du réveillon";
+  $("avis-total").textContent = total + (total > 1 ? " verres" : " verre");
+  lines($("avis-verdict"), verdict(alcohol, soft));
+  $("avis-date").textContent = "Fait au bar, le " + now.toLocaleDateString("fr-FR") + " à " + pad(now.getHours()) + " h " + pad(now.getMinutes());
+  $("avis").hidden = false;
+}
+const closeAvis = () => { $("avis").hidden = true; $("btn-avis").focus(); };
+$("btn-avis").addEventListener("click", openAvis);
+$("avis-close").addEventListener("click", closeAvis);
+$("avis").addEventListener("click", e => { if (e.target === $("avis")) closeAvis(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("avis").hidden) closeAvis(); });
+
 /* Tirage au sort */
 let last = -1;
 $("btn-draw").addEventListener("click", () => {
@@ -330,7 +408,6 @@ $("btn-draw").addEventListener("click", () => {
 });
 
 /* Compte à rebours jusqu'au 1er janvier, heure du téléphone */
-const pad = x => String(x).padStart(2, "0");
 let target = null, opened = false;
 function tick() {
   const now = new Date();
