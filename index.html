@@ -106,6 +106,8 @@ h1 {
 }
 .base { font-family: var(--typed); font-size: 16px; margin: 0 0 8px; }
 .notice { margin: 0 0 10px; max-width: 46ch; }
+.notice span { display: block; text-wrap: balance; }
+.notice i { display: inline-block; font-style: normal; }
 .compo { margin: 0; padding: 8px 10px; background: var(--field); font-family: var(--typed); font-size: 14.5px; list-style: none; }
 .compo li::before { content: "> "; color: var(--line); }
 .regime { display: inline-block; margin-top: 10px; border: 1.5px solid var(--line); padding: 1px 8px; }
@@ -189,11 +191,11 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
 <main class="sheet">
   <header class="head">
     <div class="head-top">
-      <div class="office">Direction générale<br>des Festivités<br>Guichet du bar</div>
+      <div class="office">Direction générale<br>des Festivités</div>
       <div class="formno"><span class="label">Formulaire</span><b>N° 2027*NA</b></div>
     </div>
     <h1>Déclaration de consommation du réveillon</h1>
-    <p class="sub">À remplir par l'invité, un verre à la main. Cochez autant de rubriques que nécessaire. L'administration ne juge pas, elle archive.</p>
+    <p class="sub">À remplir par l'invité, un verre à la main. Cochez autant de rubriques que nécessaire. L'administration ne juge pas.</p>
   </header>
 
   <section class="deadline" id="deadline" aria-live="polite">
@@ -227,16 +229,16 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
 const DRINKS = [
   { id: "exil", code: "1RA", name: "Exil fiscal", base: "Rhum, ananas", regime: "Régime tropical", alcohol: true,
     notice: "Ensoleillé, sucré, très attaché à la France.<br>Introuvable au moment de l'addition.",
-    compo: ["5 cl de rhum ambré", "12 cl de jus d'ananas", "Un demi citron vert pressé", "Glaçons"] },
+    compo: ["Rhum ambré", "Jus d'ananas", "Citron vert", "Glaçons"] },
   { id: "decouvert", code: "2VG", name: "Découvert autorisé", base: "Vodka, ginger beer", regime: "Régime à crédit", alcohol: true,
     notice: "Pétille le 1er du mois, pique le 20.<br>Autorisé n'a jamais voulu dire raisonnable.",
-    compo: ["5 cl de vodka", "12 cl de ginger beer", "Un demi citron vert pressé", "Glaçons, feuille de menthe"] },
+    compo: ["Vodka", "Ginger beer", "Citron vert", "Menthe, glaçons"] },
   { id: "chauffage", code: "3MT", name: "Le monde il est méchant", base: "Martini, tonic", regime: "Catégorie poids lourds", alcohol: true,
     notice: "Amer sur le monde, léger sur le fond.<br>Gagne par ippon, jamais par l'argument.",
-    compo: ["6 cl de Martini", "10 cl de tonic", "Une rondelle d'orange", "Glaçons"] },
+    compo: ["Martini", "Tonic", "Rondelle d'orange", "Glaçons"] },
   { id: "vice", code: "0SA", name: "Glucksman", base: "Sans alcool", regime: "Exonéré d'alcool", alcohol: false,
     notice: "Programme sérieux, zéro ivresse.<br>Rassure tout le monde, n'enflamme personne.",
-    compo: ["10 cl de jus d'ananas", "10 cl de ginger beer", "Un demi citron vert pressé", "Glaçons, feuille de menthe"] }
+    compo: ["Jus d'ananas", "Ginger beer", "Citron vert", "Menthe, glaçons"] }
 ];
 const ICONS = {
   exil: '<path d="M12 21c0-5 .5-8 2-11"/><path d="M14 10C12 7 8 6.5 5 8"/><path d="M14 10C13 6 15 4 18 3.5"/><path d="M14 10c2-2 5-2 7 0"/><path d="M14 10c-3 0-5.5 2-6 5"/><path class="red" d="M6 21h12"/>',
@@ -259,9 +261,8 @@ $("rubriques").innerHTML = DRINKS.map(d => `
     <div class="rub-body">
       <h2>${d.name}</h2>
       <p class="base">${d.base}</p>
-      <p class="notice">${d.notice}</p>
+      <p class="notice">${d.notice.split("<br>").map(x => `<span>${x.split(", ").map((c, i, a) => `<i>${c}${i < a.length - 1 ? "," : ""}</i>`).join(" ")}</span>`).join("")}</p>
       <ul class="compo">${d.compo.map(c => `<li>${c}</li>`).join("")}</ul>
-      <span class="label regime${d.alcohol ? "" : " exempt"}">${d.regime}</span>
     </div>
     <div class="decl">
       <span class="label">Verres déclarés</span>
