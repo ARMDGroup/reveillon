@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Carte des cocktails du réveillon</title>
-<meta name="claude:search" content="Carte des cocktails d'un réveillon du Nouvel An, présentée comme un faux formulaire administratif. Quatre cocktails aux noms de blagues fiscales, bancaires et électorales, avec leur composition. Les invités comptent leurs verres, éditent un avis de consommation à capturer en souvenir, tirent un cocktail au sort et suivent le compte à rebours jusqu'à minuit. Menu de bar, soirée, parodie de formulaire.">
+<meta name="claude:search" content="Carte des cocktails d'un réveillon du Nouvel An, présentée comme un faux formulaire administratif. Cinq cocktails aux noms de blagues fiscales, bancaires et électorales, avec leur composition. Les invités comptent leurs verres, éditent un avis de consommation à capturer en souvenir, tirent un cocktail au sort et suivent le compte à rebours jusqu'à minuit. Menu de bar, soirée, parodie de formulaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -182,7 +182,7 @@ button:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
 .head, .deadline, .rub, .total, .foot { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
 .deadline { animation-delay: .08s; }
 .rub:nth-child(1) { animation-delay: .16s; } .rub:nth-child(2) { animation-delay: .24s; }
-.rub:nth-child(3) { animation-delay: .32s; } .rub:nth-child(4) { animation-delay: .40s; }
+.rub:nth-child(3) { animation-delay: .32s; } .rub:nth-child(4) { animation-delay: .40s; } .rub:nth-child(5) { animation-delay: .46s; }
 .total { animation-delay: .5s; } .foot { animation-delay: .58s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
@@ -282,6 +282,9 @@ const DRINKS = [
   { id: "chauffage", code: "3MT", name: "Le monde il est méchant", base: "Martini, tonic", regime: "Catégorie poids lourds", alcohol: true,
     notice: "Amer sur le monde, léger sur le fond.<br>Gagne par ippon, jamais par l'argument.",
     compo: ["Martini", "Tonic", "Rondelle d'orange", "Glaçons"] },
+  { id: "lfi", code: "4SG", name: "LFI", base: "Sangria, orange", regime: "", alcohol: true,
+    notice: "Rouge vif, servi à plein volume.<br>Mélange tout, ne s'allie avec personne.",
+    compo: ["Vin rouge", "Fruits", "Tranche d'orange", "Glaçons"] },
   { id: "vice", code: "0SA", name: "Glucksman", base: "Sans alcool", regime: "Exonéré d'alcool", alcohol: false,
     notice: "Programme sérieux, zéro ivresse.<br>Rassure tout le monde, n'enflamme personne.",
     compo: ["Jus d'ananas", "Ginger beer", "Citron vert", "Menthe, glaçons"] }
@@ -290,6 +293,7 @@ const ICONS = {
   exil: '<path d="M12 21c0-5 .5-8 2-11"/><path d="M14 10C12 7 8 6.5 5 8"/><path d="M14 10C13 6 15 4 18 3.5"/><path d="M14 10c2-2 5-2 7 0"/><path d="M14 10c-3 0-5.5 2-6 5"/><path class="red" d="M6 21h12"/>',
   decouvert: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path class="red" d="M7 14.5h4"/>',
   chauffage: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3.2 3 3.2 14 0 17"/><path d="M12 3.5c-3.2 3-3.2 14 0 17"/><path class="red" d="M3.5 12h17"/>',
+  lfi: '<circle cx="12" cy="12" r="8.5"/><circle class="red" cx="12" cy="12" r="5.6"/><path d="M12 6.4v11.2M6.4 12h11.2M8 8l8 8M16 8l-8 8"/>',
   vice: '<path d="M12 3.5c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6 5.5-10z"/><path class="red" d="M9.5 14a2.5 2.5 0 0 0 2 2.4"/>'
 };
 const KEY = "reveillon-declaration-v1";
